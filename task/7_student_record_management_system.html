@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async Student Processing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #log, #results {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            min-height: 50px;
+        }
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Records Processing</h2>
+    <button onclick="processAllStudents()">Start Processing</button>
+
+    <h3>Processing Log:</h3>
+    <div id="log"></div>
+
+    <h3>Final Results:</h3>
+    <div id="results"></div>
+
+<script>
+    // Students Object
+    const students = {
+        student1: {
+            name: "Alice",
+            marks: { math: 85, science: 90, english: 78 }
+        },
+        student2: {
+            name: "Bob",
+            marks: { math: 75, science: 80, english: 88 }
+        },
+        student3: {
+            name: "Charlie",
+            marks: { math: 95, science: 89, english: 92 }
+        }
+    };
+
+    // Process one student asynchronously
+    function processStudent(student) {
+        return new Promise((resolve) => {
+
+            const logDiv = document.getElementById("log");
+            logDiv.innerHTML += `<p>Processing student: ${student.name}...</p>`;
+
+            const delay = Math.floor(Math.random() * 1000) + 500;
+
+            setTimeout(() => {
+
+                let total = 0;
+                let count = 0;
+
+                // for...in loop to calculate average
+                for (let subject in student.marks) {
+                    total += student.marks[subject];
+                    count++;
+                }
+
+                const average = (total / count).toFixed(2);
+
+                resolve({
+                    name: student.name,
+                    average: average
+                });
+
+            }, delay);
+        });
+    }
+
+    // Process all students sequentially
+    async function processAllStudents() {
+
+        const results = [];
+        const resultsDiv = document.getElementById("results");
+        const logDiv = document.getElementById("log");
+
+        // Clear previous output
+        resultsDiv.innerHTML = "";
+        logDiv.innerHTML = "";
+
+        // for...in loop over students object
+        for (let key in students) {
+            const result = await processStudent(students[key]);
+            results.push(result);
+        }
+
+        // for...of loop to display results
+        for (let student of results) {
+            resultsDiv.innerHTML += 
+                `<p>${student.name} has an average of ${student.average}</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>

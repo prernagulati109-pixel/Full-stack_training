@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Result Analyzer</title>
+</head>
+<body>
+
+<h2>School Result Analyzer</h2>
+<p id="output"></p>
+
+<script>
+    let out = document.getElementById("output");
+
+    function print(msg) {
+        out.innerHTML += msg + "<br>";
+    }
+
+    // Students and Marks
+    let students = ["Rahul", "Priya", "Aman", "Rahul", "Neha"];
+    let marks = [25, 35, 45, 60, 75];
+
+    // indexOf()
+    print("First Rahul is at index " + students.indexOf("Rahul"));
+
+    // lastIndexOf()
+    print("Last Rahul is at index " + students.lastIndexOf("Rahul"));
+
+    // includes()
+    print("Neha is enrolled → " + students.includes("Neha"));
+
+    // find() - first student who passed (marks > 40)
+    let firstPassMarks = marks.find(m => m > 40);
+    print("First passing marks → " + firstPassMarks);
+
+    // findIndex() - index of first passing student
+    let firstPassIndex = marks.findIndex(m => m > 40);
+    print("First passing student index → " + firstPassIndex);
+
+    // findLast() - last student scoring above 50
+    let lastAbove50 = marks.findLast(m => m > 50);
+    print("Last student scoring above 50 → " + lastAbove50);
+
+    // findLastIndex() - index of last passing student
+    let lastPassIndex = marks.findLastIndex(m => m > 40);
+    print("Last passing student index → " + lastPassIndex);
+</script>
+
+</body>
+</html>

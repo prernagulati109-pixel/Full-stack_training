@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Train Reservation System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f3c88;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 6px;
+      border: none;
+      border-radius: 6px;
+      background: #1f3c88;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #163172;
+    }
+
+    .output {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #0b8457;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚆 Train Reservation System</h1>
+
+<div class="container">
+
+  <div class="buttons">
+    <button onclick="showPassengers()">Show Passengers</button>
+    <button onclick="addPassenger()">Add Passenger</button>
+    <button onclick="showSeniors()">Senior Citizens</button>
+    <button onclick="checkAdults()">Check Adults</button>
+    <button onclick="totalAge()">Total Age</button>
+    <button onclick="clearOutput()">Clear</button>
+  </div>
+
+  <div class="output" id="output">
+    <p class="highlight">Click a button to see output...</p>
+  </div>
+
+</div>
+
+<script>
+  // Arrays only
+  let names = ["Amit", "Neha", "Rohan", "Meera"];
+  let ages = [45, 62, 17, 30];
+  let seats = [12, 13, 14, 15];
+  let genders = ["M", "F", "M", "F"];
+
+  let output = document.getElementById("output");
+
+  function clearOutput() {
+    output.innerHTML = "";
+  }
+
+  // 1. Show Passengers
+  function showPassengers() {
+    clearOutput();
+    names.forEach((name, i) => {
+      output.innerHTML += `
+        <p>
+          Passenger: <b>${name}</b> |
+          Age: ${ages[i]} |
+          Seat: ${seats[i]} |
+          Gender: ${genders[i]}
+        </p>`;
+    });
+  }
+
+  // 2. Add Passenger
+  function addPassenger() {
+    let name = prompt("Enter name:");
+    let age = Number(prompt("Enter age:"));
+    let seat = Number(prompt("Enter seat number:"));
+    let gender = prompt("Enter gender (M/F):");
+
+    if (!name || !age || !seat || !gender) {
+      alert("Invalid input!");
+      return;
+    }
+
+    names.push(name);
+    ages.push(age);
+    seats.push(seat);
+    genders.push(gender.toUpperCase());
+
+    showPassengers();
+  }
+
+  // 3. Senior Citizens
+  function showSeniors() {
+    clearOutput();
+    let found = false;
+
+    names.forEach((name, i) => {
+      if (ages[i] >= 60) {
+        output.innerHTML += `<p>${name} (Age: ${ages[i]})</p>`;
+        found = true;
+      }
+    });
+
+    if (!found) {
+      output.innerHTML = "<p>No senior citizens found.</p>";
+    }
+  }
+
+  // 4. Check Adults & Minors
+  function checkAdults() {
+    clearOutput();
+    let allAdults = ages.every(age => age >= 18);
+    let hasMinor = ages.some(age => age < 18);
+
+    output.innerHTML += `<p>All Adults: <b>${allAdults}</b></p>`;
+    output.innerHTML += `<p>Has Minor: <b>${hasMinor}</b></p>`;
+  }
+
+  // 5. Total Age
+  function totalAge() {
+    clearOutput();
+    let sum = ages.reduce((a, b) => a + b, 0);
+    output.innerHTML = `<p class="highlight">Total Age: ${sum}</p>`;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Bookstore</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #output {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #eef;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📚 Online Bookstore</h2>
+
+<div class="container">
+    <div>
+        <button onclick="showBooks()">Show Books</button>
+        <button onclick="addEnd()">Push</button>
+        <button onclick="addStart()">Unshift</button>
+        <button onclick="removeEnd()">Pop</button>
+        <button onclick="removeStart()">Shift</button>
+        <button onclick="removeScience()">Remove Science</button>
+        <button onclick="mergeBooks()">Concat</button>
+        <button onclick="sliceBooks()">Slice</button>
+        <button onclick="updateBook()">Update</button>
+        <button onclick="countBooks()">Total</button>
+    </div>
+
+    <p id="output"></p>
+</div>
+
+<script>
+    let output = document.getElementById("output");
+
+    let books = ["Math", "Science", "English"];
+
+    function print(text) {
+        output.innerHTML = text;
+    }
+
+    function showBooks() {
+        print("Current books: " + books.join(", "));
+    }
+
+    function addEnd() {
+        books.push("History");
+        print("After push: " + books);
+    }
+
+    function addStart() {
+        books.unshift("Punjabi");
+        print("After unshift: " + books);
+    }
+
+    function removeEnd() {
+        books.pop();
+        print("After pop: " + books);
+    }
+
+    function removeStart() {
+        books.shift();
+        print("After shift: " + books);
+    }
+
+    function removeScience() {
+        let index = books.indexOf("Science");
+        if (index !== -1) {
+            books.splice(index, 1);
+        }
+        print("After removing Science: " + books);
+    }
+
+    function mergeBooks() {
+        let newBooks = ["Physics", "Chemistry"];
+        books = books.concat(newBooks);
+        print("After concat: " + books);
+    }
+
+    function sliceBooks() {
+        let sliced = books.slice(1, 3);
+        print("Slice (1,3): " + sliced);
+    }
+
+    function updateBook() {
+        books[0] = "Updated Book";
+        print("After update: " + books);
+    }
+
+    function countBooks() {
+        print("Total books: " + books.length);
+    }
+</script>
+
+</body>
+</html>

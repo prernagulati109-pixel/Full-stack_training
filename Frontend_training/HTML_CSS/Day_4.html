@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 1 Webpage</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/888/888859.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        h1, h2, p, label {
+            color: orange;
+        }
+
+        a {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .main-div {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 3px solid blue;
+            background-image: linear-gradient(
+                rgba(255, 255, 255, 0.8),
+                rgba(255, 255, 255, 0.8)
+            ),
+            url("https://img.freepik.com/free-vector/education-pattern-background-doodle-style_53876-115365.jpg");
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+        }
+
+        /* INLINE IMAGES */
+        .inline-img {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .inline-img img {
+            width: 150px;
+            max-width: 100%;
+            border-radius: 5px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 2px solid blue;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* IFRAME */
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: 2px solid blue;
+            margin: 20px 0;
+        }
+
+        /* FORM */
+        form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .options input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background: orange;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+
+        /* ANIMATION (BONUS) */
+        .animate {
+            width: 100px;
+            height: 100px;
+            background: orange;
+            margin-top: 20px;
+            opacity: 0.6;
+            animation: move 3s infinite alternate;
+        }
+
+        @keyframes move {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(200px);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .animate {
+                transform: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-div">
+
+    <h1>Assignment 1 - Webpage</h1>
+    <h2>HTML Elements & Form</h2>
+
+    <a href="https://www.google.com" target="_blank">Visit Google</a>
+
+    <p>This webpage is designed using HTML and CSS and is fully responsive.</p>
+
+    <!-- INLINE IMAGES -->
+    <div class="inline-img">
+        <img src="https://img.freepik.com/free-photo/programming-background-collage_23-2149901770.jpg" alt="Image 1">
+        <img src="https://img.freepik.com/free-vector/website-development-banner_33099-1687.jpg" alt="Image 2">
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Course</th>
+        </tr>
+        <tr>
+            <td>Student A</td>
+            <td>HTML</td>
+        </tr>
+        <tr>
+            <td>Student B</td>
+            <td>CSS</td>
+        </tr>
+    </table>
+
+    <iframe src="https://www.britannica.com"></iframe>
+
+    <!-- FORM -->
+    <form>
+        <h2>Registration Form</h2>
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text">
+        </div>
+
+        <div class="form-group options">
+            <label>Gender</label><br>
+            <input type="radio" name="gender"> Male
+            <input type="radio" name="gender"> Female
+        </div>
+
+        <div class="form-group options">
+            <label>Skills</label><br>
+            <input type="checkbox"> HTML
+            <input type="checkbox"> CSS
+            <input type="checkbox"> JavaScript
+        </div>
+
+        <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date">
+        </div>
+
+        <div class="form-group">
+            <label>Preferred Time</label>
+            <input type="time">
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select>
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JavaScript</option>
+            </select>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- ANIMATION -->
+    <div class="animate"></div>
+
+</div>
+
+</body>
+</html>

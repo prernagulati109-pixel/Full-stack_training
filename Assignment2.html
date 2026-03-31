@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 2 - CSS Elements</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            user-select: none;
+        }
+
+        /* Box styling */
+        .box {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 40px;
+
+            background-color: steelblue;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+
+            border: 3px solid blue;
+            border-radius: 10px;
+
+            padding: 20px;
+            margin: 20px;
+
+            opacity: 0.9;
+            box-shadow: 4px 4px 10px gray;
+        }
+
+        /* Link styling */
+        .link {
+            text-decoration: none;
+            color: green;
+            font-size: 18px;
+            cursor: pointer;
+            float: right;
+            margin: 20px;
+        }
+
+        /* Flexbox */
+        .flex-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px;
+        }
+
+        .item {
+            background-color: orange;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        /* Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px;
+        }
+
+        .grid-item {
+            background-color: purple;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* BONUS: Media Query */
+        @media (max-width: 600px) {
+            .flex-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INLINE CSS (1st element) -->
+    <h1 style="color: orange; text-align: center; cursor: pointer;">
+        Assignment 2 - CSS
+    </h1>
+
+    <!-- INLINE CSS (2nd element) -->
+    <p style="font-size: 18px; font-weight: bold;">
+        This paragraph uses inline CSS.
+    </p>
+
+    <a href="#" class="link">Styled Link</a>
+
+    <div class="box">
+        Box Model Example
+    </div>
+
+    <!-- Flexbox Example -->
+    <div class="flex-container">
+        <div class="item">Flex 1</div>
+        <div class="item">Flex 2</div>
+        <div class="item">Flex 3</div>
+    </div>
+
+    <!-- Grid Example -->
+    <div class="grid-container">
+        <div class="grid-item">Grid 1</div>
+        <div class="grid-item">Grid 2</div>
+        <div class="grid-item">Grid 3</div>
+        <div class="grid-item">Grid 4</div>
+    </div>
+
+</body>
+</html>
