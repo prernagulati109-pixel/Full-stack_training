@@ -1,58 +1,26 @@
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import React from 'react'
 
-const Contact = () => {
+function Contact() {
   return (
-    <section id="contact" className="section contact">
-      <div className="container">
-        <motion.h2 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          Let's Work Together
-        </motion.h2>
-        
-        <motion.p 
-          className="contact-text"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-        >
-          Ready to bring your next project to life? Get in touch and let's create something amazing together.
-        </motion.p>
+     <div>
+      <section id="contact">
+        <h2>Contact Me</h2>
 
-        <motion.div 
-          className="contact-grid"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-        >
-          <div className="contact-item">
-            <Mail size={48} />
-            <h3>{portfolioData.contact.email}</h3>
-            <p>Email me</p>
-          </div>
-          
-          <div className="contact-item">
-            <Phone size={48} />
-            <h3>{portfolioData.contact.phone}</h3>
-            <p>Call me</p>
-          </div>
-          
-          <div className="contact-item">
-            <MapPin size={48} />
-            <h3>Worldwide</h3>
-            <p>Remote Work</p>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+        <form className="contact-form">
+          <label>Name</label>
+          <input type="text" placeholder="Enter your name" required />
 
-export default Contact;
+          <label>Email</label>
+          <input type="email" placeholder="Enter your email" required />
+
+          <label>Message</label>
+          <textarea rows="4" placeholder="Your message"></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+    </div>
+  )
+}
+
+export default Contact

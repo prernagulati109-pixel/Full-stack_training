@@ -1,52 +1,20 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import React from "react";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' }
-  ];
-
+export default function Navbar() {
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <div className="nav-container">
-        <div className="logo">JD</div>
-        
-        <ul className={`nav-links ${isOpen ? 'mobile-menu active' : 'mobile-menu'}`}>
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.name}
-              </a>
-            </li>
-          ))}
-        </ul>
+    <nav className="flex justify-between items-center px-10 py-5 bg-black/80 backdrop-blur-md fixed w-full z-50">
+      
+      <h1 className="text-2xl font-bold">
+        Emma<span className="text-purple-500">Watson</span>
+      </h1>
 
-        <button
-          className="mobile-menu-btn"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+      <ul className="hidden md:flex gap-8 text-gray-300">
+        <li className="hover:text-white cursor-pointer">Home</li>
+        <li className="hover:text-white cursor-pointer">About</li>
+        <li className="hover:text-white cursor-pointer">Skills</li>
+        <li className="hover:text-white cursor-pointer">Projects</li>
+        <li className="hover:text-white cursor-pointer">Contact</li>
+      </ul>
     </nav>
   );
-};
-
-export default Navbar;
+}
