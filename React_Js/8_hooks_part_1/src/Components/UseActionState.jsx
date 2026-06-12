@@ -77,6 +77,7 @@ function UseActionState() {
     async (prevState, formData) => {
       const username = formData.get("username");
       console.log("👉 Submitting with:", username);
+      console.log(prevState);
 
       const result = await fakeLogin(username);
       return result;
